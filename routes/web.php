@@ -33,12 +33,3 @@ Route::get('/product', [ProductController::class, 'index'])->name('products.inde
 Route::post('/product', [ProductController::class, 'store'])->name('products.store');
 Route::put('/product/{product}', [ProductController::class, 'update'])->name('products.update');
 Route::delete('/product/{product}', [ProductController::class, 'destroy'])->name('products.destroy');
-
-Route::get('/timecheck', function () {
-    return [
-        'php' => date('Y-m-d H:i:s'),
-        'carbon' => \Carbon\Carbon::now()->toDateTimeString(),
-        'laravel' => now()->toDateTimeString(),
-        'timezone' => config('app.timezone'),
-    ];
-});
